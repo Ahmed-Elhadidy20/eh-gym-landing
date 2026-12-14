@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية — نظام إدارة الجيم</title>
+<meta name="description" content="سياسة الخصوصية لنظام إدارة الجيم: إيه البيانات اللي بتتخزن، فين، ومين يقدر يشوفها.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --card:#141f36; --line:#22304d;
+    --text:#e8eefc; --muted:#93a4c4; --accent:#f97316; --accent2:#fb923c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .bar{display:flex;align-items:center;gap:12px;height:62px}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ea580c);display:grid;place-items:center;font-size:20px}
+  .brand b{font-size:17px;display:block;line-height:1.2}
+  .brand small{color:var(--muted);font-size:12px}
+  main{padding:30px 0 60px}
+  h1{font-size:clamp(24px,5vw,34px);font-weight:900;margin:0 0 6px}
+  .upd{color:var(--muted);font-size:14px;margin:0 0 26px}
+  h2{font-size:19px;font-weight:700;margin:28px 0 8px}
+  p,li{font-size:15.5px;color:#d7e0f2}
+  ul{padding-inline-start:22px;margin:8px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:22px 0}
+  footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">🏋️</div>
+  <div class="brand"><b>نظام إدارة الجيم</b><small>سياسة الخصوصية</small></div>
+</div></header>
+<main class="wrap">
+  <h1>سياسة الخصوصية</h1>
+  <p class="upd">آخر تحديث: 14 ديسمبر 2026</p>
+
+  <p>الصفحة دي بتوضح إيه البيانات اللي تطبيق «نظام إدارة الجيم» بيحفظها، فين بتتخزن، ومين يقدر يشوفها. التطبيق أداة لإدارة الجيم: أعضاء، اشتراكات، حضور، ومدفوعات.</p>
+
+  <h2>البيانات اللي بتتخزن</h2>
+  <ul>
+    <li>بيانات الجيم اللي بيدخلها صاحب الجيم أو موظفينه: أسماء الأعضاء وأرقام تليفوناتهم، الاشتراكات والتجديدات، الحضور، المدفوعات والمتبقي، وملاحظات الجيم.</li>
+    <li>بيانات الحساب: البريد الإلكتروني وكلمة السر لحساب الدخول (كلمة السر بتتخزن مشفّرة عند مزوّد المصادقة، ومش بنشوفها).</li>
+    <li>بيانات الاستخدام الأساسية اللازمة لتشغيل الخدمة وأي أعطال.</li>
+  </ul>
+
+  <h2>فين البيانات بتتخزن</h2>
+  <ul>
+    <li>على خدمات Google Firebase (Firestore وAuthentication) — التخزين السحابي الأساسي.</li>
+    <li>نسخة احتياطية محلية على جهاز المستخدم نفسه، عشان تشتغل من غير إنترنت.</li>
+    <li>نسخة احتياطية اختيارية في Google Drive، وبتتخزن في مساحة خاصة بالتطبيق (app data) مش ظاهرة في ملفات درايف العادية، ومحدش غير التطبيق بيقدر يوصلها.</li>
+  </ul>
+
+  <h2>مين يقدر يشوف البيانات</h2>
+  <ul>
+    <li>كل جيم معزول لوحده: مدير الجيم والموظفين اللي هو بيضيفهم بس هما اللي بيشوفوا بيانات جيمهم.</li>
+    <li>مفيش جيم بيقدر يشوف بيانات جيم تاني، ولا عضو بيقدر يشوف بيانات جيم مش بتاعه.</li>
+    <li>إحنا مش بنبيع البيانات ولا بنشاركها مع أي طرف تالت لأغراض تسويق.</li>
+  </ul>
+
+  <h2>الاحتفاظ والحذف</h2>
+  <p>البيانات بتفضل محفوظة طول ما الحساب شغّال. صاحب الجيم يقدر يمسح أي عضو أو بيانات من داخل التطبيق. لو عايز تحذف حساب الجيم وكل بياناته، ابعت لنا على البريد اللي تحت وهننفّذ الحذف.</p>
+
+  <h2>أمان البيانات</h2>
+  <p>الوصول للبيانات محمي بقواعد صلاحيات على مستوى كل جيم، والاتصال كله مشفّر. ومع ذلك، مفيش نظام على الإنترنت آمن 100%، فبننصح باستخدام كلمة سر قوية وعدم مشاركة حساب المدير.</p>
+
+  <h2>الأطفال</h2>
+  <p>الخدمة موجّهة لإدارة الجيمات ومش موجّهة للأطفال، ومفيش جمع بيانات عن قصد من حد تحت 13 سنة.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">التواصل</h2>
+    <p style="margin:0">لأي سؤال عن الخصوصية أو لطلب حذف بيانات: <a href="mailto:aalhdidy54@gmail.com">aalhdidy54@gmail.com</a></p>
+  </div>
+
+  <p><a href="/">← رجوع للصفحة الرئيسية</a></p>
+</main>
+<footer><div class="wrap">© 2026 نظام إدارة الجيم</div></footer>
+</body>
+</html>
