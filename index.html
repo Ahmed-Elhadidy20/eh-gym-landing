@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام إدارة الجيم — أعضاء واشتراكات وحضور وفلوس في مكان واحد</title>
+<meta name="description" content="نظام عربي لإدارة الجيم: أعضاء واشتراكات وتجديد، حضور بكود QR، مدفوعات ورصيد مستحق، تجميد وتذكيرات، تقارير يومية، وكل جيم ببياناته لوحده.">
+<meta property="og:title" content="نظام إدارة الجيم — من الموبايل">
+<meta property="og:description" content="حضور QR، اشتراكات وتجديد، مدفوعات وديون، تقارير يومية، وكل جيم معزول لوحده.">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f172a; --card:#141f36; --line:#22304d;
+    --text:#e8eefc; --muted:#93a4c4; --accent:#f97316; --accent2:#fb923c;
+    --green:#22c55e; --blue:#38bdf8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 22px;font-weight:700;font-size:16px;border:1px solid transparent;transition:.2s;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1205}
+  .btn.primary:hover{filter:brightness(1.07)}
+  .btn.ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn.ghost:hover{background:rgba(255,255,255,.06)}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .bar{display:flex;align-items:center;gap:12px;height:62px}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#ea580c);display:grid;place-items:center;font-size:20px}
+  .brand b{font-size:17px;display:block;line-height:1.2}
+  .brand small{color:var(--muted);font-size:12px}
+  header .spacer{flex:1}
+  header .btn{padding:9px 16px;font-size:14px}
+  .hero{padding:34px 0 8px;text-align:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,.12);color:#fdba74;border:1px solid rgba(249,115,22,.35);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+  h1{font-size:clamp(26px,6vw,44px);line-height:1.3;margin:16px 0 10px;font-weight:900}
+  h1 span{color:var(--accent2)}
+  .sub{color:var(--muted);font-size:clamp(15px,3.6vw,18px);max-width:720px;margin:0 auto}
+  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 8px}
+  .video-box{margin:26px auto 0;max-width:900px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  video{display:block;width:100%;height:auto}
+  .sec{padding:44px 0}
+  .sec h2{font-size:clamp(21px,4.6vw,30px);margin:0 0 6px;font-weight:900}
+  .sec .lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .card .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(56,189,248,.12);margin-bottom:10px}
+  .card b{display:block;font-size:16.5px;margin-bottom:4px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .shots img{width:100%;border-radius:16px;border:1px solid var(--line);background:#0d1626}
+  .plans{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative}
+  .plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px rgba(249,115,22,.35),0 18px 40px rgba(249,115,22,.12)}
+  .plan .badge{position:absolute;top:-11px;right:16px;background:var(--accent);color:#1a1205;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+  .plan .name{font-size:17px;font-weight:800}
+  .plan .price{font-size:30px;font-weight:900;margin:6px 0 2px}
+  .plan .price small{font-size:13px;color:var(--muted);font-weight:600}
+  .plan .inst{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .plan ul{margin:0 0 16px;padding:0;list-style:none}
+  .plan li{font-size:14px;padding:5px 0;color:#cfdaee;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .plan li:last-child{border:0}
+  .plan .btn{width:100%}
+  .qa{display:grid;gap:10px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .q b{display:block;margin-bottom:4px;font-size:15.5px}
+  .q p{margin:0;color:var(--muted);font-size:14px}
+  .band{margin:10px 0 0;background:linear-gradient(135deg,rgba(249,115,22,.16),rgba(56,189,248,.10));border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center}
+  .band h3{margin:0 0 8px;font-size:clamp(19px,4.4vw,26px)}
+  .band p{color:var(--muted);margin:0 0 16px}
+  .num{font-weight:900;letter-spacing:.5px}
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 34px;color:var(--muted);font-size:13px;text-align:center}
+  .note{font-size:12.5px;color:#7f90b0;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">🏋️</div>
+    <div class="brand"><b>نظام إدارة الجيم</b><small>من الموبايل أو الكمبيوتر</small></div>
+    <div class="spacer"></div>
+    <a class="btn primary" href="https://wa.me/201000412617?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D9%85" target="_blank" rel="noopener">اطلب تجربة</a>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <span class="pill">✓ نسخة تجريبية ١٤ يوم — من غير ما تنزّل تطبيق</span>
+  <h1>كل جيمك في <span>شاشة واحدة</span>: أعضاء، حضور، وفلوس</h1>
+  <p class="sub">اشتراكات وتجديد، حضور بكود QR، مدفوعات وتقسيط ورصيد مستحق، تجميد وتذكيرات، وتقرير يومي لصاحب الجيم — وكل جيم ببياناته ومستخدمينه لوحده.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://eh-gym-system.pages.dev/login">جرّب الديمو</a>
+    <a class="btn ghost" href="#video">شوف الفيديو</a>
+  </div>
+
+  <div class="video-box" id="video">
+    <video controls playsinline preload="metadata" poster="assets/poster.jpg">
+      <source src="assets/gym-walkthrough.mp4" type="video/mp4">
+      المتصفح بتاعك مش بيدعم تشغيل الفيديو.
+    </video>
+  </div>
+  <p class="note">فيديو قصير لشاشات النظام الحقيقية — من تسجيل العضو لحد تقرير آخر اليوم.</p>
+</section>
+
+<section class="sec wrap">
+  <h2>النظام بيعمل إيه؟</h2>
+  <p class="lead">كل حاجة الاستقبال والمدير محتاجينها في يوم شغل عادي.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">✅</div><b>حضور بكود QR</b><p>امسح كارت العضو بالكاميرا أو ابحث بالاسم أو الموبايل. النظام بيرفض تسجيل نفس العضو مرتين في نفس اليوم.</p></div>
+    <div class="card"><div class="ico">👥</div><b>أعضاء واشتراكات</b><p>ملف كامل لكل عضو، باقة وتواريخ، تجديد، تجميد بمدة وسبب، وكارت عضوية بكود QR.</p></div>
+    <div class="card"><div class="ico">💵</div><b>مدفوعات وتقفيل</b><p>دفعة كاملة أو مقسّمة، رصيد متبقي، تحصيل ديون، وإيصال للطباعة أو الواتساب.</p></div>
+    <div class="card"><div class="ico">📈</div><b>تقارير يومية</b><p>إيراد اليوم والشهر، صافي الربح بعد المصروفات، اشتراكات هتنتهي، وأكثر الباقات مبيعًا.</p></div>
+    <div class="card"><div class="ico">🔔</div><b>تذكيرات واتساب</b><p>رسالة جاهزة قبل الانتهاء بـ ٧ و٣ و٠ يوم، وترحيب بالعضو الجديد — بضغطة واحدة.</p></div>
+    <div class="card"><div class="ico">🔐</div><b>كل جيم لوحده</b><p>حساب لكل جيم، ومدير الجيم بيدير مستخدمينه هو بس — مفيش جيم بيشوف بيانات جيم تاني.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>من شاشات النظام</h2>
+  <p class="lead">شكل الشاشات على الموبايل — نفس اللي في الفيديو.</p>
+  <div class="shots">
+    <img src="assets/shot-dashboard.png" alt="لوحة تحكم الجيم">
+    <img src="assets/shot-members.png" alt="شاشة الأعضاء">
+    <img src="assets/shot-checkin.png" alt="تسجيل الحضور">
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>الأسعار</h2>
+  <p class="lead">تجربة ١٤ يوم قبل الاشتراك — والاشتراك السنوي بيحسب السنة بعشر شهور.</p>
+  <div class="plans">
+    <div class="plan">
+      <div class="name">أساسي</div>
+      <div class="price">300 <small>ج.م / شهرياً</small></div>
+      <div class="inst">تركيب 1500 ج.م مرة واحدة</div>
+      <ul><li>لحد 150 عضو</li><li>أعضاء واشتراكات وحضور ودفعات</li><li>تقارير أساسية</li><li>تدريب بسيط على التليفون ودعم عادي</li></ul>
+      <a class="btn ghost" href="https://wa.me/201000412617?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%B7%D8%A9%20%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D9%85" target="_blank" rel="noopener">اطلب الخطة</a>
+    </div>
+    <div class="plan hot">
+      <div class="badge">الأكثر اختياراً</div>
+      <div class="name">متوسط</div>
+      <div class="price">550 <small>ج.م / شهرياً</small></div>
+      <div class="inst">تركيب 2500 ج.م مرة واحدة</div>
+      <ul><li>لحد 400 عضو</li><li>كل اللي في الأساسي</li><li>تجميد وتذكيرات واتساب وإيصالات</li><li>تقسيط ورصيد مستحق وصلاحيات</li><li>نسخ احتياطي</li></ul>
+      <a class="btn primary" href="https://wa.me/201000412617?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%B7%D8%A9%20%D9%85%D8%AA%D9%88%D8%B3%D8%B7%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D9%85" target="_blank" rel="noopener">اطلب الخطة</a>
+    </div>
+    <div class="plan">
+      <div class="name">كامل</div>
+      <div class="price">850 <small>ج.م / شهرياً</small></div>
+      <div class="inst">تركيب 4000 ج.م مرة واحدة</div>
+      <ul><li>بالفروع</li><li>كل اللي في المتوسط</li><li>فروع متعددة وتقارير متقدمة</li><li>جرد وديون متقدمة</li><li>تركيب وتدريب حضوري ودعم أولوية</li></ul>
+      <a class="btn ghost" href="https://wa.me/201000412617?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AE%D8%B7%D8%A9%20%D9%83%D8%A7%D9%85%D9%84%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D9%85" target="_blank" rel="noopener">اطلب الخطة</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>أسئلة شائعة</h2>
+  <div class="qa">
+    <div class="q"><b>البيانات بتتخزن فين؟</b><p>على سيرفر سحابي (Firebase من جوجل) بحساب دخول لكل مستخدم، وبيانات كل جيم منفصلة عن التاني.</p></div>
+    <div class="q"><b>ينفع من الموبايل؟</b><p>أيوه، من متصفح الموبايل أو الكمبيوتر من غير ما تنزّل تطبيق.</p></div>
+    <div class="q"><b>رسايل الواتساب بتتبعت لوحدها؟</b><p>لأ. النظام بيجهّز نص الرسالة ويفتح واتساب، والإرسال بضغطة منك.</p></div>
+    <div class="q"><b>ينفع أنقل أعضائي الحاليين؟</b><p>أيوه، بننقل قائمة الأعضاء والاشتراكات السارية وقت التركيب.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="band">
+    <h3>عايز تجرب على جيمك؟</h3>
+    <p>ابعتلنا على واتساب ونجهّزلك حساب تجربة ببياناتك.</p>
+    <a class="btn primary" href="https://wa.me/201000412617?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AC%D8%B1%D8%A8%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AC%D9%8A%D9%85%20%D8%B9%D9%84%D9%89%20%D8%AC%D9%8A%D9%85%D9%8A" target="_blank" rel="noopener">واتساب <span class="num" dir="ltr">01000412617</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    نظام إدارة الجيم — بلقاس، الدقهلية · <span dir="ltr">01000412617</span>
+    <div class="note">نسخة تجريبية للعرض والبيع · © 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
